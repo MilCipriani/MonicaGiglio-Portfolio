@@ -6,10 +6,12 @@ import Footer from './components/Footer'
 function App() {
   return (
     <>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/history" element={<HistoryPage />} />
-      </Routes>
+      <main className="page-main">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/history" element={<HistoryPage />} />
+        </Routes>
+      </main>
       <Footer />
     </>
   )

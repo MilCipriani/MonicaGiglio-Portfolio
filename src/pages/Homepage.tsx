@@ -6,15 +6,12 @@ import Services from "../components/Services";
 
 export default function HomePage() {
  return (
-    <>
-      <h1>
-         Home page here
-      </h1>
+    <div className="page-stack">
       <Hero />
       <About />
       <Services />
       <Resume />
       <Contacts />
-    </>
+    </div>
  );
 }

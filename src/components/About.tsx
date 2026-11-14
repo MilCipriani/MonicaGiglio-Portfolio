@@ -1,7 +1,9 @@
 export default function About() {
  return (
-    <>
-      <p>About</p>
-    </>
+    <section>
+      <div className="site-container">
+        <p>About</p>
+      </div>
+    </section>
  );
 }

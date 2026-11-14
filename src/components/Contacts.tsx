@@ -1,7 +1,9 @@
 export default function Contacts() {
  return (
-    <>
-      <p>Contacts</p>
-    </>
+    <section>
+      <div className="site-container">
+        <p>Contacts</p>
+      </div>
+    </section>
  );
 }

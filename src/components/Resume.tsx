@@ -1,7 +1,9 @@
 export default function Resume() {
  return (
-    <>
-       <p>Resume</p>
-    </>
+    <section>
+      <div className="site-container">
+        <p>Resume</p>
+      </div>
+    </section>
  );
 }

@@ -1,7 +1,9 @@
 export default function Services() {
  return (
-    <>
-      <p>Services</p>
-    </>
+    <section>
+      <div className="site-container">
+        <p>Services</p>
+      </div>
+    </section>
  );
 }

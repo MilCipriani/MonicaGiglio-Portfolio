@@ -1,7 +1,9 @@
 export default function Hero() {
  return (
-    <>
-      <p>Hero</p>
-    </>
+    <section>
+      <div className="site-container">
+        <p>Hero</p>
+      </div>
+    </section>
  );
 }

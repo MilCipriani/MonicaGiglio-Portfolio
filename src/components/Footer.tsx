@@ -1,7 +1,9 @@
 export default function Footer() {
  return (
-    <>
-      <p>Footer</p>
-    </>
+    <footer>
+      <div className="site-container">
+        <p>Footer</p>
+      </div>
+    </footer>
  );
 }
