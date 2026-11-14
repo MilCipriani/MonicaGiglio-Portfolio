@@ -1,6 +1,6 @@
 export default function Contacts() {
  return (
-    <section>
+    <section id="contacts">
       <div className="site-container">
         <p>Contacts</p>
       </div>
