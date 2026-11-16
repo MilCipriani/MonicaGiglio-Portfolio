@@ -109,4 +109,162 @@
     align-items: flex-start;
     gap: var(--space-2); /* 8px */
   }
+
+  /* Services: the pattern is wider than the section (8% overflow per side) and
+     keeps its proportions. The clip-path hides the horizontal overflow; vertically
+     it may extend into half of the gap above and below. */
+  .services {
+    position: relative;
+    overflow-x: clip;
+    clip-path: inset(calc(var(--section-gap) / -2) 0 calc(var(--section-gap) / -2) 0);
+  }
+
+  .services::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: calc(100% / 0.84); /* section width + 8% of its own width per side */
+    aspect-ratio: 1440 / 829; /* SVG viewBox */
+    transform: translate(-50%, -50%);
+    background: url("./assets/servicesBackgroundSVG.svg") center / 100% 100% no-repeat;
+  }
+
+  .services-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24); /* 96px */
+  }
+
+  .services-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5); /* 20px */
+  }
+
+  .services-card {
+    padding: var(--space-4); /* 16px */
+    background-color: var(--color-white);
+    border: var(--border-width) solid var(--color-gold);
+    border-radius: var(--radius-card);
+  }
+
+  .services-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 19.25rem; /* 308px, as in Figma */
+    padding: var(--space-9); /* 36px */
+    border-radius: var(--radius-media);
+    background-image:
+      linear-gradient(to right, var(--overlay-card-start), transparent),
+      url("./assets/serviceCardImg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--color-white);
+    font-weight: 500;
+  }
+
+  .services-card-title {
+    font-size: var(--text-feature);
+    font-weight: 500;
+  }
+
+  .services-card-text {
+    max-width: 24.6875rem; /* 395px, as in Figma */
+  }
+
+  /* Resume: band with gold lines on top and bottom, inside the content width. */
+  .resume-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-6); /* 24px */
+    background-color: var(--color-white);
+    border-block: var(--border-width) solid var(--color-gold);
+  }
+
+  /* Contacts: label/value grid on the left, logo on the right. */
+  .contacts-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24); /* 96px */
+  }
+
+  .contacts-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5); /* 20px */
+  }
+
+  .contacts-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .contacts-details {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    align-items: center;
+    column-gap: var(--space-8); /* 32px */
+    row-gap: var(--space-6); /* 24px */
+  }
+
+  .contacts-link {
+    font-size: var(--text-body); /* 16px, larger than the default link */
+    cursor: pointer;
+  }
+
+  .contacts-copy {
+    position: relative;
+    justify-self: start;
+  }
+
+  /* Tooltip above the e-mail link, centered on it. */
+  .contacts-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--space-2) var(--space-4); /* 8px 16px */
+    border-radius: var(--radius-pill);
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    font-size: var(--text-small);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .contacts-social {
+    display: flex;
+    gap: var(--space-8); /* 32px */
+  }
+
+  .contacts-logo {
+    width: 9.25rem; /* 148px, as in Figma */
+    height: 9.25rem;
+  }
+
+  /* Footer: full-width gold line on top; content centered in .site-container. */
+  .footer {
+    padding-block: var(--space-6); /* 24px */
+    border-top: var(--border-width) solid var(--color-gold);
+    font-size: var(--text-small);
+  }
+
+  .footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2); /* 8px */
+  }
+
+  .footer-logo {
+    width: var(--space-12); /* 48px */
+    height: var(--space-12);
+  }
 }

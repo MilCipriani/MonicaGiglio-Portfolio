@@ -41,7 +41,7 @@ The global design system lives in `src/index.css`. The values come from the Home
 - **Base styles** sit in `@layer base`, so Tailwind utilities can override them. Global `h1` is display size at weight 600, and `h2` is heading size at weight 400.
 - **Container:** use the `.site-container` class (840px, centered). It is deliberately not called `.container`, because Tailwind ships a `container` utility that would override it.
 - **Where styles go:** components use the tokens through utilities or `var(--...)`, never hardcoded hex or px values. Component-specific CSS goes in `src/App.css`, ideally inside `@layer components`. Do not add animations, transitions or hover states until requested.
-- **Known gaps:** no gutter or mobile values exist yet because Figma has no mobile frame. The Servizi background pattern is 1707px wide and will need clipping at component level to avoid horizontal scroll.
+- **Known gaps:** no gutter or mobile values exist yet because Figma has no mobile frame. The Servizi background pattern overflows the section horizontally by design and is clipped with `clip-path` on `.services` to avoid horizontal scroll.
 
 ## TypeScript constraints
 
