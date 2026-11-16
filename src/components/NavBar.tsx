@@ -10,14 +10,14 @@ export default function NavBar() {
           <span className="navbar-brand-name">Monica Giglio</span>
         </Link>
         <div className="navbar-routes">
-          <Link to="/#services" className="navbar-link">Servizi</Link>
+          <a href="/#services" className="navbar-link">Servizi</a>
           <Link to="/history" className="navbar-link">Storia</Link>
-          <Link to="/#contacts" className="navbar-link">Contatti</Link>
+          <a href="/#contacts" className="navbar-link">Contatti</a>
           <a
             href="https://inlumine.es/"
             target="_blank"
             rel="noopener noreferrer"
-            className="navbar-button"
+            className="button-primary button-primary--blue"
           >
             In Lumine
           </a>

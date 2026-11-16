@@ -94,7 +94,6 @@
 
   /* Sizing */
   --control-height: 2.75rem; /* 44px: buttons and social circles */
-  --hero-height: 64rem; /* 1024px */
 
   /* Strokes (px is allowed for borders) */
   --border-width: 3px;
@@ -157,5 +156,46 @@
   /* Same gap between the last section and the shared Footer. */
   .page-main {
     padding-bottom: var(--section-gap);
+  }
+
+  /* Primary pill button. Pick a color with --blue or --white. */
+  .button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--control-height);
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-small);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .button-primary--blue {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+  }
+
+  .button-primary--white {
+    background-color: var(--color-white);
+    color: var(--color-navy);
+  }
+
+  /* Underlined text link with gold stroke. Pick a text color with --blue or --white. */
+  .link-primary {
+    display: inline-block;
+    padding-block: var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-gold);
+    font-size: var(--text-small);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .link-primary--blue {
+    color: var(--color-navy);
+  }
+
+  .link-primary--white {
+    color: var(--color-white);
   }
 }
