@@ -5,12 +5,20 @@ import facebookIcon from '../assets/icons/Facebook.svg'
 
 const EMAIL = 'naturopatagiglio@gmail.com'
 const TOOLTIP_DURATION_MS = 2000
+const MAILTO_FALLBACK_MS = 1000
 
 export default function Contacts() {
   const [copied, setCopied] = useState(false)
   const timeoutRef = useRef<number | undefined>(undefined)
+  const cancelFallbackRef = useRef<(() => void) | undefined>(undefined)
 
-  useEffect(() => () => window.clearTimeout(timeoutRef.current), [])
+  useEffect(
+    () => () => {
+      window.clearTimeout(timeoutRef.current)
+      cancelFallbackRef.current?.()
+    },
+    [],
+  )
 
   async function copyEmail() {
     try {
@@ -21,6 +29,26 @@ export default function Contacts() {
     setCopied(true)
     window.clearTimeout(timeoutRef.current)
     timeoutRef.current = window.setTimeout(() => setCopied(false), TOOLTIP_DURATION_MS)
+  }
+
+  // The mailto: link navigates as usual. A mail app (or a webmail tab) that takes over
+  // blurs the window or hides the page, which cancels the fallback; if nothing happens
+  // within a second, the address is copied instead.
+  function handleEmailClick() {
+    cancelFallbackRef.current?.()
+    const cancel = () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('blur', cancel)
+      document.removeEventListener('visibilitychange', cancel)
+      cancelFallbackRef.current = undefined
+    }
+    const timer = window.setTimeout(() => {
+      cancel()
+      void copyEmail()
+    }, MAILTO_FALLBACK_MS)
+    window.addEventListener('blur', cancel)
+    document.addEventListener('visibilitychange', cancel)
+    cancelFallbackRef.current = cancel
   }
 
   return (
@@ -45,13 +73,13 @@ export default function Contacts() {
             </dd>
             <dt>E-mail</dt>
             <dd className="contacts-copy">
-              <button
-                type="button"
-                onClick={copyEmail}
+              <a
+                href={`mailto:${EMAIL}`}
+                onClick={handleEmailClick}
                 className="link-primary link-primary--blue contacts-link"
               >
                 {EMAIL}
-              </button>
+              </a>
               {copied && (
                 <span role="status" className="contacts-tooltip">
                   Copiato

@@ -1,5 +1,8 @@
 /*Styling specific to single components*/
 
+/* Gives this file access to the theme tokens (breakpoints) without emitting them again. */
+@reference "./index.css";
+
 @layer components {
   /* NavBar: fixed bar; the inner nav reuses .site-container for width and centering. */
   .navbar {
@@ -19,6 +22,7 @@
     padding: var(--space-2) var(--space-4); /* 8px 16px */
     background-color: var(--color-white);
     border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-nav);
     font-size: var(--text-small);
     color: var(--color-navy);
   }
@@ -47,49 +51,194 @@
     text-decoration: none;
   }
 
-  /* Hero: full-bleed photo with overlay; content sits in .site-container. */
+  /* Current route (aria-current="page") or Homepage section in view ("location").
+     A text underline, not a border: it never changes the link's size and stays under
+     the word in the mobile dropdown too. */
+  .navbar-link[aria-current] {
+    font-weight: 500;
+    text-decoration: underline var(--border-width) var(--color-gold);
+    text-underline-offset: 0.75rem; /* 12px: at the bottom of the row, as in Figma */
+  }
+
+  .navbar-toggle {
+    display: none; /* only shown below the nav breakpoint */
+  }
+
+  /* NavBar below the nav breakpoint: logo, name and toggle stay on the first row and
+     the links open inside the same white shape, one 44px row each. */
+  @media (width < theme(--breakpoint-nav)) {
+    .navbar-inner {
+      flex-wrap: wrap;
+      border-radius: 2rem; /* 32px: half the closed height, a pill that can animate to the open shape */
+    }
+
+    /* The top corners keep the pill curve (half of the 64px closed height). A pill
+       radius here would make the browser scale the 36px bottom corners down too. */
+    .navbar-inner--open {
+      padding-bottom: var(--space-4);
+      border-radius: 2rem 2rem var(--radius-card) var(--radius-card);
+    }
+
+    /* 44px target; the 30px icon centered in it ends 23px from the shape edge (24px in Figma). */
+    .navbar-toggle {
+      display: grid;
+      place-items: center;
+      width: var(--control-height);
+      height: var(--control-height);
+      cursor: pointer;
+    }
+
+    .navbar-routes {
+      display: none;
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .navbar-routes--open {
+      display: flex;
+      margin-top: var(--space-2); /* the 8px bottom padding of the closed pill */
+    }
+
+    .navbar-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--control-height);
+    }
+
+    .navbar-routes .button-primary {
+      margin-top: var(--space-3);
+      border-radius: var(--radius-media);
+    }
+  }
+
+  /* Targets of the NavBar anchors: leave room for the fixed bar
+     (24px offset + 64px height + 16px of air). */
+  #services,
+  #contacts {
+    scroll-margin-top: 6.5rem;
+  }
+
+  /* Homepage backdrop: decorative photo anchored at the top of the page, full width
+     at its natural proportions, out of the flow (a <picture>: the phone image below
+     --breakpoint-layout, the desktop one above). The <picture> itself is the positioned
+     box, so it adds no item to the flex stack. isolation + z-index -1 keep it behind
+     every section; width 100% (not 100vw) avoids a horizontal scroll. */
+  .homepage {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .homepage-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: auto;
+    /* The bottom 48px fade to transparent, so the photo dissolves into the page color. */
+    mask-image: linear-gradient(to bottom, black calc(100% - var(--space-12)), transparent);
+  }
+
+  .homepage-backdrop img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Hero: first screen, content centered vertically in .site-container. */
   .hero {
     display: flex;
     flex-direction: column;
     justify-content: center;
     min-height: 100svh;
-    background-image:
-      linear-gradient(var(--overlay-hero), var(--overlay-hero)),
-      url("./assets/heroBackground.webp");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    color: var(--color-white);
   }
 
+  /* One grid, laid out with named areas: the phone layout only rearranges them.
+     Desktop: text on the left, the portrait ring on the right spanning the three text rows. */
   .hero-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12); /* 48px */
-  }
-
-  .hero-text {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5); /* 20px */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "eyebrow  portrait"
+      "title    portrait"
+      "subtitle portrait"
+      "cta      cta";
+    gap: var(--space-12) var(--space-8); /* rows 48px, columns 32px */
   }
 
   .hero-eyebrow {
+    grid-area: eyebrow;
     font-size: var(--text-body);
     font-weight: 500;
   }
 
+  .hero-title {
+    grid-area: title;
+    text-wrap: balance; /* no orphan word on the last line */
+  }
+
   .hero-subtitle {
+    grid-area: subtitle;
     font-size: var(--text-subtitle);
     font-weight: 500;
   }
 
+  /* A single <img> draws the ring: the transparent padding is the gap between the
+     gold border and the photo, and the huge radius makes both circles. */
+  .hero-portrait {
+    grid-area: portrait;
+    align-self: start;
+    width: 15.5rem; /* 248px */
+    aspect-ratio: 1;
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-gold);
+    border-radius: var(--radius-pill);
+    object-fit: cover;
+  }
+
   .hero-cta {
+    grid-area: cta;
     display: flex;
     align-items: center;
     gap: var(--space-6); /* 24px */
   }
 
+  /* Hero, phone layout (below the layout breakpoint): the eyebrow sits next to a smaller
+     ring, then the title, the paragraph and the CTA stack below, centered. The top
+     padding keeps the centered content from touching the fixed NavBar (its bottom edge
+     is at 88px; the 80px padding plus the centering margin clears it). */
+  @media (width < theme(--breakpoint-layout)) {
+    .hero {
+      padding-top: 5rem; /* 80px */
+    }
+
+    .hero-content {
+      grid-template-areas:
+        "eyebrow  portrait"
+        "title    title"
+        "subtitle subtitle"
+        "cta      cta";
+      gap: var(--space-9) var(--space-3); /* rows 36px, columns 12px */
+    }
+
+    .hero-eyebrow {
+      align-self: center;
+      font-size: var(--text-small);
+    }
+
+    .hero-portrait {
+      width: 7.75rem; /* 124px */
+      padding: var(--space-2);
+    }
+
+    .hero-cta {
+      justify-content: center;
+    }
+  }
 
   /* About: two texts pushed apart by space-between; the container width does the rest. */
   .about-content {
@@ -110,25 +259,42 @@
     gap: var(--space-2); /* 8px */
   }
 
-  /* Services: the pattern is wider than the section (8% overflow per side) and
-     keeps its proportions. The clip-path hides the horizontal overflow; vertically
-     it may extend into half of the gap above and below. */
+  /* About, mobile layout: the two texts stack, with the Figma 96px between them. */
+  @media (width < theme(--breakpoint-layout)) {
+    .about-content {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: var(--space-24); /* 96px */
+    }
+
+    .about-heading,
+    .about-text {
+      width: auto;
+    }
+  }
+
+  /* Services: a seamless tile (SVGPattern.svg, 970 × 1624) repeated horizontally, so it
+     covers any screen width. The band covers the section plus half the gap above and
+     below; the tile scales to the band's height (keeping its ratio), so it is never cut
+     vertically, on any layout. overflow-x: clip keeps it out of the page scroll;
+     isolation keeps the pattern (z-index -1) behind the content. */
   .services {
     position: relative;
     overflow-x: clip;
-    clip-path: inset(calc(var(--section-gap) / -2) 0 calc(var(--section-gap) / -2) 0);
+    isolation: isolate;
   }
 
   .services::before {
     content: "";
     position: absolute;
     top: 50%;
-    left: 50%;
+    left: 0;
     z-index: -1;
-    width: calc(100% / 0.84); /* section width + 8% of its own width per side */
-    aspect-ratio: 1440 / 829; /* SVG viewBox */
-    transform: translate(-50%, -50%);
-    background: url("./assets/servicesBackgroundSVG.svg") center / 100% 100% no-repeat;
+    width: 100%;
+    height: calc(100% + var(--section-gap)); /* section + half the gap on each side */
+    transform: translateY(-50%);
+    background: url("./assets/SVGPattern.svg") center / auto 100% repeat-x;
   }
 
   .services-content {
@@ -155,7 +321,7 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
-    height: 19.25rem; /* 308px, as in Figma */
+    min-height: 19.25rem; /* 308px, as in Figma; grows if the text needs more room */
     padding: var(--space-9); /* 36px */
     border-radius: var(--radius-media);
     background-image:
@@ -177,14 +343,30 @@
     max-width: 24.6875rem; /* 395px, as in Figma */
   }
 
+  /* Services, mobile layout (the pattern adapts on its own: the band follows the section
+     height and the mobile --section-gap). */
+  @media (width < theme(--breakpoint-layout)) {
+    .services-card-content {
+      padding: var(--space-6); /* 24px */
+    }
+  }
+
   /* Resume: band with gold lines on top and bottom, inside the content width. */
   .resume-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding-block: var(--space-6); /* 24px */
-    background-color: var(--color-white);
     border-block: var(--border-width) solid var(--color-gold);
+  }
+
+  /* Resume, mobile layout: title above the button, both centered. */
+  @media (width < theme(--breakpoint-layout)) {
+    .resume-content {
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-6); /* 24px */
+    }
   }
 
   /* Contacts: label/value grid on the left, logo on the right. */
@@ -249,6 +431,32 @@
     height: 9.25rem;
   }
 
+  /* Contacts, mobile layout: the logo goes above the details (order, not DOM order, since
+     it is decorative). The e-mail column may shrink and wrap, so a narrow screen never
+     gets a horizontal scroll. */
+  @media (width < theme(--breakpoint-layout)) {
+    .contacts-content {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: var(--space-6); /* 24px */
+    }
+
+    .contacts-logo {
+      order: -1;
+      align-self: center;
+    }
+
+    .contacts-details {
+      grid-template-columns: max-content minmax(0, 1fr);
+    }
+
+    .contacts-link {
+      font-size: var(--text-small); /* 14px, the default link size, as in Figma */
+      overflow-wrap: anywhere;
+    }
+  }
+
   /* Footer: full-width gold line on top; content centered in .site-container. */
   .footer {
     padding-block: var(--space-6); /* 24px */
@@ -256,15 +464,239 @@
     font-size: var(--text-small);
   }
 
+  /* Wraps instead of overflowing: on a narrow screen the text drops below the logo. */
   .footer-content {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: var(--space-2); /* 8px */
+    text-align: center;
   }
 
   .footer-logo {
     width: var(--space-12); /* 48px */
     height: var(--space-12);
+  }
+
+  /* Timeline (History): full-width section, so the breaker pattern can span the viewport;
+     each block inside sits in .site-container. */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24); /* 96px */
+  }
+
+  .timeline-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5); /* 20px, like the other section headings */
+  }
+
+  .timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10rem; /* 160px */
+  }
+
+  /* Picture first in the markup; --reverse moves it to the right. */
+  .timeline-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .timeline-item--reverse {
+    flex-direction: row-reverse;
+  }
+
+  .timeline-picture {
+    padding: var(--space-4); /* 16px */
+    border: var(--border-width) solid var(--color-gold);
+    border-radius: var(--radius-pill);
+  }
+
+  .timeline-img {
+    width: 23.25rem; /* 372px */
+    height: 23.25rem;
+    border-radius: var(--radius-pill);
+    object-fit: cover;
+  }
+
+  .timeline-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-9); /* 36px */
+    width: 21.3rem; /* ~341px */
+  }
+
+  /* Breaker: same approach as Services. The seamless tile (SVGPattern.svg) repeats
+     horizontally and scales to a band exactly as tall as the block (its padding gives the
+     pattern room around the content), so it is never cut vertically, on any layout.
+     overflow-x: clip keeps it out of the page scroll; isolation keeps the pattern
+     (z-index -1) behind the content. */
+  .timeline-break {
+    position: relative;
+    overflow-x: clip;
+    isolation: isolate;
+    padding-block: 12rem; /* 192px */
+  }
+
+  .timeline-break::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%; /* the block itself, padding included: no reach into the gaps */
+    transform: translateY(-50%);
+    background: url("./assets/SVGPattern.svg") center / auto 100% repeat-x;
+  }
+
+  .timeline-break-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-9); /* 36px */
+  }
+
+  .timeline-break-picture {
+    padding: var(--space-4); /* 16px */
+    background-color: var(--color-ivory);
+    border: var(--border-width) solid var(--color-gold);
+    border-radius: var(--radius-card);
+  }
+
+  /* Fills the content width; height follows the image's own ratio. */
+  .timeline-break-img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-media);
+  }
+
+  /* Timeline, mobile layout: every item stacks with the picture on top (it comes first in
+     the markup, so --reverse is undone). The circle fits a 320px screen (286px). The
+     breaker pattern adapts on its own to the shorter block. */
+  @media (width < theme(--breakpoint-layout)) {
+    .timeline-list {
+      gap: var(--space-24); /* 96px */
+    }
+
+    .timeline-item,
+    .timeline-item--reverse {
+      flex-direction: column;
+      gap: var(--space-9); /* 36px */
+    }
+
+    .timeline-img {
+      width: 15.5rem; /* 248px */
+      height: 15.5rem;
+    }
+
+    .timeline-text {
+      width: auto;
+      align-self: stretch;
+    }
+
+    .timeline-break {
+      padding-block: var(--space-24); /* 96px */
+    }
+  }
+
+  /* Moments (History): polaroid gallery fed by momenti.json. */
+  .moments {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24); /* 96px */
+  }
+
+  .moments-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5); /* 20px */
+  }
+
+  /* 3 columns at 840px. The 16px padding and gaps absorb the overflow of the tilt
+     (about 7px per side for a 400px polaroid at 2deg). align-items: start lets each
+     polaroid keep its own height. */
+  .moments-gallery {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: var(--space-4); /* 16px */
+    padding: var(--space-4); /* 16px */
+  }
+
+  .moments-corner {
+    position: absolute;
+  }
+
+  .moments-corner--top {
+    top: 0;
+    left: 0;
+  }
+
+  .moments-corner--bottom {
+    right: 0;
+    bottom: 0;
+    rotate: 180deg;
+  }
+
+  /* Tilt comes from the component (inline rotate). */
+  .moments-polaroid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem; /* 10px */
+    padding: var(--space-2) var(--space-2) var(--space-6); /* 8px 8px 24px */
+    background-color: var(--color-white);
+    border-radius: var(--radius-polaroid);
+    box-shadow: var(--shadow-polaroid);
+    font-size: var(--text-small);
+  }
+
+  /* Fills the column; height follows the photo's own ratio. */
+  .moments-img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-polaroid);
+  }
+
+  /* Moments, narrower screens: gallery-specific thresholds, not design-system breakpoints. */
+  @media (width < 37rem) {
+    /* 592px */
+    .moments-gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (width < 28rem) {
+    /* 400px */
+    .moments-gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* No hero here: the H1 starts below the fixed NavBar. */
+  .history-header {
+    padding-top: var(--page-offset-top);
+  }
+
+  /* Display size like the Homepage H1, at a lighter weight. */
+  .history-title {
+    font-weight: 500;
+  }
+
+  /* Closing call to action: sentence (H2), then the same button + link pair as the Hero. */
+  .history-cta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-9); /* 36px */
+  }
+
+  .history-cta-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6); /* 24px */
   }
 }

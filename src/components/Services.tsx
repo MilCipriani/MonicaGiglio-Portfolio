@@ -5,8 +5,13 @@ export default function Services() {
         <div className="services-heading">
           <h2>Servizi</h2>
           <p>
-            Soul coaching, percorsi di naturopatia, riflessologia e corsi di formazione.
-            <br />
+            Soul coaching, naturopatia, discipline olistiche complementari e corsi di formazione.
+            <br /><br />
+            Ti accompagno in un percorso di ascolto e riscoperta di te, per comprendere ciò che appartiene alla tua storia, 
+            ritrovare armonia nel presente e dare forma a nuove possibilità.
+            Ti offro strumenti concreti per valorizzare le tue potenzialità, sviluppare consapevolezza e proseguire 
+            il tuo cammino in autonomia, attraverso percorsi personalizzati a seconda delle tue esigenze.
+            <br /><br />
             Tutto il mio lavoro vive su <strong className="font-medium">In Lumine</strong>, dove
             trovi i dettagli di ogni percorso
           </p>

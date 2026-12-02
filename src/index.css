@@ -51,12 +51,14 @@
   --color-navy: #13386f;
   --color-gold: #e1ba54;
   --color-white: #ffffff;
+  --color-ivory: #fef7ee; /* page background, matches the Homepage backdrop photo */
 
   /* Type sizes */
   --text-display: 3rem; /* 48px: hero name */
   --text-feature: 2.5rem; /* 40px: feature card title */
   --text-heading: 2.25rem; /* 36px: section headings */
   --text-subtitle: 1.5rem; /* 24px: hero subtitle */
+  --text-subheading: 1.75rem; /* 28px: H3, e.g. History timeline titles */
   --text-body: 1rem; /* 16px: body text */
   --text-small: 0.875rem; /* 14px: nav, buttons, links, footer */
 
@@ -67,9 +69,21 @@
   --radius-pill: 100rem; /* buttons, nav, social circles */
   --radius-card: 2.25rem; /* 36px */
   --radius-media: 1.25rem; /* 20px: card radius minus 1rem padding */
+  --radius-polaroid: 0.3125rem; /* 5px: polaroid frame and photo */
+
+  /* Shadows */
+  --shadow-polaroid: 0 0.125rem 0.25rem #decab7; /* 0 2px 4px, warm sand */
+  --shadow-nav: 0 0.1875rem 0.4375rem color-mix(in srgb, var(--color-navy) 34%, transparent); /* 0 3px 7px */
 
   /* Content width (max-w-content) */
   --container-content: 52.5rem; /* 840px */
+
+  /* Breakpoints. CSS variables cannot be used inside @media, so queries read
+     them with theme(), e.g. @media (width < theme(--breakpoint-layout)).
+     Replace Tailwind's default breakpoints so only the project's exist. */
+  --breakpoint-*: initial;
+  --breakpoint-nav: 37rem; /* 592px: below it the NavBar collapses into a dropdown menu */
+  --breakpoint-layout: 50rem; /* 800px: below it the sections use the mobile layout */
 }
 
 /* ---------------------------------------------------------------------------
@@ -90,7 +104,9 @@
   --space-9: 2.25rem; /* 36px */
   --space-12: 3rem; /* 48px */
   --space-24: 6rem; /* 96px */
-  --section-gap: 16.5rem; /* 264px: vertical gap between page sections */
+  --section-gap: 21.5rem; /* 344px: vertical gap between page sections */
+  --page-offset-top: 15rem; /* 240px: space above the H1 of a page without a hero,
+                               clears the fixed NavBar (24px offset + 64px height) */
 
   /* Sizing */
   --control-height: 2.75rem; /* 44px: buttons and social circles */
@@ -99,8 +115,25 @@
   --border-width: 3px;
 
   /* Overlays on photography */
-  --overlay-hero: rgb(0 0 0 / 0.1);
   --overlay-card-start: rgb(0 0 0 / 0.48); /* gradient start, fades to transparent */
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile layout: the tokens change value, so components using them adapt
+   without extra rules. Each token keeps its role (display = hero name,
+   feature = card title, heading = section headings, subtitle = hero subtitle).
+   Unlayered on purpose, so it wins over the @theme and :root values above.
+   --------------------------------------------------------------------------- */
+@media (width < theme(--breakpoint-layout)) {
+  :root {
+    --text-display: 2.25rem; /* 36px */
+    --text-feature: 2.25rem; /* 36px */
+    --text-heading: 1.5rem; /* 24px */
+    --text-subtitle: 1.25rem; /* 20px */
+    --text-subheading: 1.25rem; /* 20px: below the 24px H2 */
+    --section-gap: 16.25rem; /* 260px */
+    --page-offset-top: 7.5rem; /* 120px */
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -116,7 +149,7 @@
     font-family: var(--font-sans);
     font-size: var(--text-body);
     color: var(--color-navy);
-    background-color: var(--color-white);
+    background-color: var(--color-ivory);
     font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -131,6 +164,11 @@
     font-size: var(--text-heading);
     font-weight: 400;
   }
+
+  h3 {
+    font-size: var(--text-subheading);
+    font-weight: 400;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -139,13 +177,15 @@
    that would win over this rule.
    --------------------------------------------------------------------------- */
 @layer components {
+  /* Content width capped at 840px, with a 16px gutter on each side when the
+     viewport is narrower. min() keeps the desktop content at exactly 840px
+     (padding would shrink it, because boxes are border-box). */
   .site-container {
-    width: 100%;
-    max-width: var(--container-content);
+    width: min(100% - 2 * var(--space-4), var(--container-content));
     margin-inline: auto;
   }
 
-  /* Vertical rhythm: sections are spaced by --section-gap (264px in Figma),
+  /* Vertical rhythm: sections are spaced by --section-gap (344px),
      so individual sections never set their own outer margins. */
   .page-stack {
     display: flex;
@@ -197,5 +237,166 @@
 
   .link-primary--white {
     color: var(--color-white);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion
+   Every animation lives here. Entrances use opacity and the `translate` property
+   (never `transform`, which hover states and the polaroid tilts already use);
+   `transform` is only for interactive elements. Everything sits inside
+   prefers-reduced-motion: no-preference, so it is off for people who ask for less motion.
+   Unlayered on purpose, like the mobile block above.
+   --------------------------------------------------------------------------- */
+:root {
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1); /* small overshoot: hover */
+  --ease-pop: cubic-bezier(0.34, 2.2, 0.64, 1); /* big overshoot (about 30% of the travel): scroll reveal */
+  --duration-fast: 0.15s; /* press */
+  --duration-base: 0.35s; /* hover */
+  --duration-slow: 0.6s; /* Hero entrance, menu */
+}
+
+/* Starts transparent and 1rem lower, ends in place. */
+@keyframes fade-in-shift {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Buttons and links: lift on hover with a slight bounce, sink back when pressed.
+     Hover only on devices that really hover, so a tap does not leave it stuck. */
+  .button-primary,
+  .link-primary,
+  .navbar-link,
+  .contacts-social a {
+    transition: transform var(--duration-base) var(--ease-bounce);
+  }
+
+  @media (hover: hover) {
+    .button-primary:hover,
+    .link-primary:hover,
+    .navbar-link:hover,
+    .contacts-social a:hover {
+      transform: translateY(-0.25rem); /* 4px */
+    }
+  }
+
+  .button-primary:focus-visible,
+  .link-primary:focus-visible,
+  .navbar-link:focus-visible,
+  .contacts-social a:focus-visible {
+    transform: translateY(-0.25rem);
+  }
+
+  .button-primary:active,
+  .link-primary:active,
+  .navbar-link:active,
+  .contacts-social a:active {
+    transform: scale(0.97);
+    transition-duration: var(--duration-fast);
+    transition-timing-function: ease-out;
+  }
+
+  /* Hero, History H1 and the first part of the History page (the Timeline heading and
+     its first milestone, partly in view on every screen): the content rises in on load,
+     one piece after the other. */
+  .hero-eyebrow,
+  .hero-title,
+  .history-title,
+  .hero-subtitle,
+  .hero-portrait,
+  .hero-cta,
+  .timeline-heading,
+  .timeline-item--first {
+    animation: fade-in-shift var(--duration-slow) ease-out both;
+  }
+
+  .hero-title,
+  .hero-portrait,
+  .timeline-heading {
+    animation-delay: 0.1s;
+  }
+
+  .hero-subtitle,
+  .timeline-item--first {
+    animation-delay: 0.2s;
+  }
+
+  .hero-cta {
+    animation-delay: 0.3s;
+  }
+
+  /* Mobile NavBar menu: it rolls down from the bar when it opens and back up when it
+     closes. Closed, it is 0 high and clipped; the transition of `display` keeps it
+     rendered until the roll-up ends, and @starting-style gives the roll-down its start.
+     The clip leaves 1rem around when open, so focus rings are never cut. Browsers
+     without interpolate-size just open and close it at once. */
+  @media (width < theme(--breakpoint-nav)) {
+    .navbar-inner {
+      transition: padding-bottom var(--duration-slow) ease-out, border-radius var(--duration-slow) ease-out;
+    }
+
+    .navbar-routes {
+      interpolate-size: allow-keywords;
+      height: 0;
+      margin-top: 0;
+      opacity: 0;
+      clip-path: inset(0);
+      transition-property: height, margin-top, opacity, clip-path, display;
+      transition-duration: var(--duration-slow);
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    .navbar-routes--open {
+      height: auto;
+      margin-top: var(--space-2);
+      opacity: 1;
+      clip-path: inset(0 -1rem -1rem -1rem);
+    }
+
+    @starting-style {
+      .navbar-routes--open {
+        height: 0;
+        margin-top: 0;
+        opacity: 0;
+        clip-path: inset(0);
+      }
+    }
+  }
+
+  /* Other blocks (whole sections, each milestone, the layout breaker) fade in once when
+     they get about halfway up the viewport. useReveal.ts adds .reveal (hidden) and then .is-revealed (shown),
+     and never removes them, so scrolling back does not repeat it. */
+  .reveal {
+    opacity: 0;
+    translate: 0 3rem; /* 48px: clearly visible even when scrolling fast */
+    transition: opacity 1s ease-out, translate 1.2s var(--ease-pop);
+  }
+
+  .reveal.is-revealed {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* Services and the layout breaker draw a pattern behind their content. The block only
+     fades (so the pattern fades in at the same moment, without moving); the content
+     inside rises and bounces as usual. */
+  .services.reveal,
+  .timeline-break.reveal {
+    translate: none;
+  }
+
+  .services.reveal > *,
+  .timeline-break.reveal > * {
+    translate: 0 3rem;
+    transition: translate 1.2s var(--ease-pop);
+  }
+
+  .services.reveal.is-revealed > *,
+  .timeline-break.reveal.is-revealed > * {
+    translate: 0 0;
   }
 }
