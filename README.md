@@ -1,75 +1,28 @@
-# React + TypeScript + Vite
+# Monica Giglio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio website of Monica Giglio, Soul Coach and Naturopath, live at [monicagiglio.es](https://monicagiglio.es). The site is in Italian (at the root) and Spanish (under `/es/`), with a Homepage and a History page in each language.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 and TypeScript
+- Vite 8
+- Tailwind CSS v4 (configured in CSS, no config file)
+- react-router v8
+- Pre-rendered at build time: every page is written as static HTML, then hydrated by React
+- Hosted on Cloudflare Pages
 
-## React Compiler
+## Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `npm run dev`: development server
+- `npm run build`: type-check, build and pre-render into `dist/`
+- `npm run preview`: serve the build locally
+- `npm run lint`: ESLint
 
-## Expanding the ESLint configuration
+## Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- `src/pages/`: the pages; `src/components/`: their sections
+- `src/translations/`: Italian and Spanish copy
+- `src/routes.ts`: addresses of every page in each language
+- `src/seo.ts`: titles, meta tags and structured data
+- `scripts/prerender.js`: writes the static HTML, the 404 page and the sitemap
+- `public/`: files served as they are (`robots.txt`, `llms.txt`, the CV, icons)
