@@ -1,0 +1,4 @@
+# Cloudflare Pages response headers (this file is read by Cloudflare, not served).
+# nosniff: browsers use the declared file type and never guess it from the content.
+/*
+  X-Content-Type-Options: nosniff

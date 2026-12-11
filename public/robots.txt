@@ -1,0 +1,6 @@
+# Every crawler is welcome, AI crawlers included (search and training), by choice.
+# If they get blocked anyway, check Cloudflare's AI Crawl Control / managed robots.txt settings.
+User-agent: *
+Allow: /
+
+Sitemap: https://monicagiglio.es/sitemap.xml
