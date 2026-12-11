@@ -2,14 +2,22 @@ import { useLayoutEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router'
 import HomePage from './pages/Homepage'
 import HistoryPage from './pages/HistoryPage'
+import NotFoundPage from './pages/NotFoundPage'
 import Footer from './components/Footer'
 import NavBar from './components/NavBar'
+import LanguageProvider from './translations/LanguageProvider'
+import { LANGUAGES } from './translations/types'
+import { PATHS, languageFromPath, pageFromPath } from './routes'
+import useDocumentHead from './useDocumentHead'
 import useReveal from './useReveal'
 
 function App() {
   const { pathname, hash, key } = useLocation()
+  // The URL is the only source of the language: /es/... is Spanish, the rest Italian.
+  const language = languageFromPath(pathname)
 
   useReveal()
+  useDocumentHead(language, pageFromPath(pathname))
 
   // Every navigation (key changes even when the URL stays the same): scroll to the
   // #section in the URL if there is one (scroll-margin-top keeps it below the NavBar),
@@ -22,16 +30,20 @@ function App() {
   }, [pathname, hash, key])
 
   return (
-    <>
+    <LanguageProvider language={language}>
       <NavBar />
       <main className="page-main">
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/history" element={<HistoryPage />} />
+          {/* The same pages under each language's addresses (see routes.ts). */}
+          {LANGUAGES.flatMap((code) => [
+            <Route key={`${code}-home`} path={PATHS[code].home} element={<HomePage />} />,
+            <Route key={`${code}-history`} path={PATHS[code].history} element={<HistoryPage />} />,
+          ])}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <Footer />
-    </>
+    </LanguageProvider>
   )
 }
 
