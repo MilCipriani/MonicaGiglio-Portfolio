@@ -12,7 +12,7 @@
    --------------------------------------------------------------------------- */
 @font-face {
   font-family: "Montserrat";
-  src: url("./assets/font/Montserrat-Regular.ttf") format("truetype");
+  src: url("./assets/font/Montserrat-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -20,7 +20,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("./assets/font/Montserrat-Medium.ttf") format("truetype");
+  src: url("./assets/font/Montserrat-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -28,7 +28,7 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("./assets/font/Montserrat-SemiBold.ttf") format("truetype");
+  src: url("./assets/font/Montserrat-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
