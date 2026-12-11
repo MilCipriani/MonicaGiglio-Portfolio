@@ -51,6 +51,10 @@ const it = {
     rights: '© 2026 Monica Giglio. Tutti i diritti riservati.',
     // Followed by the photographer's name, as a link (Footer.tsx).
     photoCredit: 'Crediti: foto di copertina di',
+    privacy: 'Scarica l’informativa sulla privacy',
+    privacyFile: '/informativa-privacy.pdf', // in public/
+    legal: 'Scarica l’avviso legale',
+    legalFile: '/avviso-legale.pdf',
   },
   history: {
     title: 'Conoscimi',

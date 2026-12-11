@@ -51,6 +51,10 @@ const es: Translations = {
   footer: {
     rights: '© 2026 Monica Giglio. Todos los derechos reservados.',
     photoCredit: 'Créditos: foto de portada de',
+    privacy: 'Descarga la política de privacidad',
+    privacyFile: '/politica-de-privacidad.pdf',
+    legal: 'Descarga el aviso legal',
+    legalFile: '/aviso-legal.pdf',
   },
   history: {
     title: 'Conóceme',

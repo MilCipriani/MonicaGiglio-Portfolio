@@ -510,14 +510,22 @@
     height: var(--space-12);
   }
 
-  /* Photo credit: its own line below the logo and rights. The name is a plain link,
-     set apart only by a heavier weight, like the NavBar links. */
-  .footer-credits {
+  /* Photo credit and privacy policy: each on its own line below the logo and rights. The
+     links are plain, set apart only by a heavier weight, like the NavBar links. */
+  .footer-line {
     flex-basis: 100%;
   }
 
-  .footer-credits a {
+  .footer-line a {
     font-weight: 500;
+  }
+
+  /* Two downloads on one line: side by side, centered, wrapping on a narrow screen. */
+  .footer-line--links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2) var(--space-6); /* 8px 24px */
   }
 
   /* Timeline (History): full-width section, so the breaker pattern can span the viewport;
