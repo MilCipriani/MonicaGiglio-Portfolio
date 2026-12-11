@@ -1,17 +1,16 @@
 import { Link } from 'react-router'
+import useLanguage from '../translations/useLanguage'
 
 export default function About() {
+ const { t, path } = useLanguage()
  return (
     <section>
       <div className="site-container about-content">
-        <h2 className="about-heading">Accompagno le persone verso il proprio equilibrio.</h2>
+        <h2 className="about-heading">{t('about.heading')}</h2>
         <div className="about-text">
-          <p>
-            Mi occupo di benessere olistico, trasformazione personale ed evoluzione interiore. 
-            Sono guidata da una profonda passione per la ricerca della connessione tra mente, corpo e spirito.
-          </p>
-          <Link to="/history" className="link-primary link-primary--blue">
-            Leggi qui la mia storia
+          <p>{t('about.text')}</p>
+          <Link to={path('history')}className="link-primary link-primary--blue">
+            {t('about.link')}
           </Link>
         </div>
       </div>

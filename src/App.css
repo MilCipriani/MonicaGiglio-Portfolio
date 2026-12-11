@@ -60,6 +60,28 @@
     text-underline-offset: 0.75rem; /* 12px: at the bottom of the row, as in Figma */
   }
 
+  /* Language toggle (IT | ES): two text links divided by a hairline. The active one
+     reads like the active NavBar link (weight 500, gold text underline). */
+  .navbar-lang {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar-lang a {
+    padding: 0 var(--space-2);
+    font-weight: 400;
+  }
+
+  .navbar-lang a + a {
+    border-left: 1px solid var(--color-gold);
+  }
+
+  .navbar-lang a[aria-current] {
+    font-weight: 500;
+    text-decoration: underline var(--border-width) var(--color-gold);
+    text-underline-offset: 0.75rem;
+  }
+
   .navbar-toggle {
     display: none; /* only shown below the nav breakpoint */
   }
@@ -106,6 +128,15 @@
       align-items: center;
       justify-content: center;
       min-height: var(--control-height);
+    }
+
+    .navbar-lang {
+      justify-content: center;
+      min-height: var(--control-height);
+    }
+
+    .navbar-lang a {
+      padding: var(--space-3) var(--space-4);
     }
 
     .navbar-routes .button-primary {
@@ -326,7 +357,7 @@
     border-radius: var(--radius-media);
     background-image:
       linear-gradient(to right, var(--overlay-card-start), transparent),
-      url("./assets/serviceCardImg.jpg");
+      url("./assets/serviceCardImg1200px.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -477,6 +508,16 @@
   .footer-logo {
     width: var(--space-12); /* 48px */
     height: var(--space-12);
+  }
+
+  /* Photo credit: its own line below the logo and rights. The name is a plain link,
+     set apart only by a heavier weight, like the NavBar links. */
+  .footer-credits {
+    flex-basis: 100%;
+  }
+
+  .footer-credits a {
+    font-weight: 500;
   }
 
   /* Timeline (History): full-width section, so the breaker pattern can span the viewport;
@@ -698,5 +739,18 @@
     display: flex;
     align-items: center;
     gap: var(--space-6); /* 24px */
+  }
+
+  /* 404 page: same top offset and H1 weight as the History page, then text and a button home. */
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-9); /* 36px */
+    padding-top: var(--page-offset-top);
+  }
+
+  .not-found-title {
+    font-weight: 500;
   }
 }

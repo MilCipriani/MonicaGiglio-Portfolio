@@ -1,13 +1,23 @@
 import { useEffect, useState } from "react";
 import corner from "../assets/icons/PolaroidGalleryCorner.svg";
+import useLanguage from "../translations/useLanguage";
 
 // Public GitHub repo holding momenti.json and the Storage folder with the photos.
 const STORAGE_URL = "https://raw.githubusercontent.com/MilCipriani/MonicaGiglio-Storage/main";
 
-type Moment = { image: string; description: string; alt: string };
+// One entry of momenti.json: the photo path plus the caption and alt text in each language.
+// An empty alt marks a decorative photo.
+type Moment = {
+  image: string;
+  description_it: string;
+  description_es: string;
+  alt_it: string;
+  alt_es: string;
+};
 type Polaroid = Moment & { tilt: number };
 
 export default function Moments() {
+  const { language, t } = useLanguage();
   const [polaroids, setPolaroids] = useState<Polaroid[]>([]);
 
   // Fetched once on mount. Each polaroid gets a random tilt (-2deg to 2deg) here, not
@@ -31,8 +41,8 @@ export default function Moments() {
   return (
     <section className="site-container moments">
       <div className="moments-heading">
-        <h2>Momenti</h2>
-        <p>Luoghi, incontri e piccoli ricordi che fanno parte del mio percorso.</p>
+        <h2>{t('moments.heading')}</h2>
+        <p>{t('moments.text')}</p>
       </div>
       <div className="moments-gallery">
         <img src={corner} alt="" className="moments-corner moments-corner--top" />
@@ -42,8 +52,8 @@ export default function Moments() {
             className="moments-polaroid"
             style={{ rotate: `${polaroid.tilt}deg` }}
           >
-            <img src={`${STORAGE_URL}${polaroid.image}`} alt={polaroid.alt} className="moments-img" />
-            <figcaption>{polaroid.description}</figcaption>
+            <img src={`${STORAGE_URL}${polaroid.image}`} alt={polaroid[`alt_${language}`]} className="moments-img" />
+            <figcaption>{polaroid[`description_${language}`]}</figcaption>
           </figure>
         ))}
         <img src={corner} alt="" className="moments-corner moments-corner--bottom" />

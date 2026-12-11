@@ -1,4 +1,4 @@
-import heroBackground from "../assets/heroBackground.webp";
+import heroBackground from "../assets/heroBackground2400px.webp";
 import heroBackgroundPhone from "../assets/heroBackgroundPhone.webp";
 import About from "../components/About";
 import Contacts from "../components/Contacts";
@@ -12,7 +12,8 @@ export default function HomePage() {
       {/* 50rem mirrors --breakpoint-layout (CSS variables don't work in the media attribute). */}
       <picture className="homepage-backdrop">
         <source media="(width < 50rem)" srcSet={heroBackgroundPhone} />
-        <img src={heroBackground} alt="" />
+        {/* High priority: the largest thing on the first screen (the LCP image). */}
+        <img src={heroBackground} alt="" fetchPriority="high" />
       </picture>
       <Hero />
       <About />

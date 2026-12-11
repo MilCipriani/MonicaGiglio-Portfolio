@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import logo from '../assets/logo.svg'
 import instagramIcon from '../assets/icons/Instagram.svg'
 import facebookIcon from '../assets/icons/Facebook.svg'
+import useLanguage from '../translations/useLanguage'
 
 const EMAIL = 'naturopatagiglio@gmail.com'
 const TOOLTIP_DURATION_MS = 2000
 const MAILTO_FALLBACK_MS = 1000
 
 export default function Contacts() {
+  const { t } = useLanguage()
   const [copied, setCopied] = useState(false)
   const timeoutRef = useRef<number | undefined>(undefined)
   const cancelFallbackRef = useRef<(() => void) | undefined>(undefined)
@@ -55,12 +56,12 @@ export default function Contacts() {
     <section id="contacts">
       <div className="site-container contacts-container">
         <div className="contacts-heading">
-          <h2>Contatti</h2>
-          <p>Se ti trovi qui, il tuo viaggio è già iniziato. Qualunque sia il motivo, scrivimi.</p>
+          <h2>{t('contacts.heading')}</h2>
+          <p>{t('contacts.text')}</p>
         </div>
         <div className="contacts-content">
           <dl className="contacts-details">
-            <dt>WhatsApp</dt>
+            <dt>{t('contacts.whatsapp')}</dt>
             <dd>
               <a
                 href="https://wa.me/34677164112"
@@ -71,7 +72,7 @@ export default function Contacts() {
                 +34 677164112
               </a>
             </dd>
-            <dt>E-mail</dt>
+            <dt>{t('contacts.email')}</dt>
             <dd className="contacts-copy">
               <a
                 href={`mailto:${EMAIL}`}
@@ -80,13 +81,14 @@ export default function Contacts() {
               >
                 {EMAIL}
               </a>
-              {copied && (
-                <span role="status" className="contacts-tooltip">
-                  Copiato
-                </span>
-              )}
+              {/* The status region is always in the page (empty, so invisible) and only its
+                  content changes: screen readers announce a change inside an existing live
+                  region, but often ignore one that appears together with its text. */}
+              <span role="status">
+                {copied && <span className="contacts-tooltip">{t('contacts.copied')}</span>}
+              </span>
             </dd>
-            <dt>Social</dt>
+            <dt>{t('contacts.social')}</dt>
             <dd className="contacts-social">
               <a
                 href="https://instagram.com/naturopata.monica.giglio"
@@ -106,7 +108,7 @@ export default function Contacts() {
               </a>
             </dd>
           </dl>
-          <img src={logo} alt="" className="contacts-logo" />
+          <img src="/favicon.svg" alt="" className="contacts-logo" />
         </div>
       </div>
     </section>
